@@ -3,6 +3,7 @@
  * 每個函式目前都是「假的」回傳值,所以程式能編譯,但測試會失敗。
  * 一次完成一個 Level,執行 make test 看看過了幾關,再 commit + push。
  */
+#include <math.h>
 #include "grade.h"
 
 /* ===== Level 1:運算 + 迴圈 ===== */
@@ -95,5 +96,62 @@ void bubble_sort(int a[], int n)
             if (a[j] > a[j + 1])
                 swap(&a[j], &a[j + 1]);
         }
+    }
+}
+
+/* ===== B1:開根號乘以十 ===== */
+int curve(int score)
+{
+    if (score < 0)
+        return -1;
+
+    return (int)(sqrt((double)score) * 10.0);
+}
+
+/* ===== B5:泡沫排序交換次數 ===== */
+void bubble_sort_count(int a[], int n, int *swaps)
+{
+    int i;
+    int j;
+
+    *swaps = 0;
+    if (n <= 0)
+        return;
+
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - 1 - i; j++) {
+            if (a[j] > a[j + 1]) {
+                swap(&a[j], &a[j + 1]);
+                (*swaps)++;
+            }
+        }
+    }
+}
+
+/* ===== B7:提早結束的泡沫排序 ===== */
+void bubble_sort_optimized(int a[], int n, int *swaps, int *rounds)
+{
+    int i;
+    int j;
+    int swapped;
+
+    *swaps = 0;
+    *rounds = 0;
+    if (n <= 0)
+        return;
+
+    for (i = 0; i < n - 1; i++) {
+        swapped = 0;
+        for (j = 0; j < n - 1 - i; j++) {
+            if (a[j] > a[j + 1]) {
+                swap(&a[j], &a[j + 1]);
+                (*swaps)++;
+                swapped = 1;
+            }
+        }
+
+        (*rounds)++;
+        if (swapped == 0)
+            break;
     }
 }
