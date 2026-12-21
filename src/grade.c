@@ -8,22 +8,36 @@
 /* ===== Level 1:運算 + 迴圈 ===== */
 int sum_scores(int a[], int n)
 {
-    /* TODO: 用 for 迴圈把 a[0] ~ a[n-1] 加總 */
-    return 0;
+    int total = 0;
+    int i;
+
+    for (i = 0; i < n; i++)
+        total += a[i];
+
+    return total;
 }
 
 double average(int sum, int n)
 {
-    /* TODO: n 為 0 時回傳 0.0;否則回傳平均
-     * 想一想:sum / n 和 (double)sum / n 有什麼不同? */
-    return 0.0;
+    if (n == 0)
+        return 0.0;
+
+    return (double)sum / n;
 }
 
 /* ===== Level 2:分支 ===== */
 char grade_letter(int score)
 {
-    /* TODO: 用 if / else if 判斷等第 */
-    return '?';
+    if (score >= 90)
+        return 'A';
+    else if (score >= 80)
+        return 'B';
+    else if (score >= 70)
+        return 'C';
+    else if (score >= 60)
+        return 'D';
+    else
+        return 'F';
 }
 
 /* ===== Level 3:陣列 + 傳址 ===== */
@@ -51,7 +65,9 @@ void swap_by_value(int x, int y)
 
 void swap(int *x, int *y)
 {
-    /* TODO: 用指標交換兩個變數的值 */
+    int t = *x;
+    *x = *y;
+    *y = t;
 }
 
 /* ===== Level 5:泡沫排序 ===== */
